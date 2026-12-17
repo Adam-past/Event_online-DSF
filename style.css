@@ -1,28 +1,12 @@
-/* ==========================================================
-   style.css - Thrifty
-   Daftar isi:
-   1. Warna & tema (terang / gelap)
-   2. Dasar
-   3. Header, logo & menu
-   4. Dialog (About, Contact, Last Item Viewed)
-   5. Hero
-   6. Pencarian & filter
-   7. Kartu produk
-   8. Status (loading, error, kosong)
-   9. Responsif & aksesibilitas
-   ========================================================== */
-
-
-/* ---------- 1. Warna & tema ---------- */
 :root {
-  --bg: #f1e7d3;          /* kertas kraft */
+  --bg: #f1e7d3;          
   --paper: #fffaf0;
   --ink: #2b2118;
   --muted: #7a6a58;
   --line: #d6c5a5;
-  --brand: #2f5d50;       /* hijau tua */
+  --brand: #2f5d50;       
   --on-brand: #ffffff;
-  --accent: #d9573b;      /* terakota */
+  --accent: #d9573b;      
   --wa: #128c4a;
   --shadow: rgba(43, 33, 24, 0.14);
   --header-h: 68px;
@@ -44,7 +28,6 @@
 }
 
 
-/* ---------- 2. Dasar ---------- */
 * {
   box-sizing: border-box;
 }
@@ -57,7 +40,6 @@ body {
   margin: 0;
   font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   background-color: var(--bg);
-  /* pola titik halus seperti kertas label */
   background-image: radial-gradient(var(--line) 1px, transparent 1px);
   background-size: 22px 22px;
   color: var(--ink);
@@ -78,7 +60,6 @@ button {
 }
 
 
-/* ---------- 3. Header, logo & menu ---------- */
 .site-header {
   position: sticky;
   top: 0;
@@ -86,7 +67,7 @@ button {
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  border-bottom: 2px dashed var(--line);   /* jahitan */
+  border-bottom: 2px dashed var(--line);   
   padding-top: env(safe-area-inset-top);
 }
 
@@ -102,7 +83,6 @@ button {
   padding-right: max(16px, env(safe-area-inset-right));
 }
 
-/* Logo berbentuk label gantung */
 .logo {
   display: inline-flex;
   align-items: center;
@@ -153,10 +133,9 @@ button {
 }
 
 .logo-text i {
-  color: var(--accent);   /* huruf "y" berwarna */
+  color: var(--accent); 
 }
 
-/* Tombol garis tiga */
 .menu-wrap {
   position: relative;
 }
@@ -204,7 +183,6 @@ button {
   transform: translateY(-8px) rotate(-45deg);
 }
 
-/* Daftar menu */
 .menu {
   position: absolute;
   top: calc(100% + 12px);
@@ -263,7 +241,6 @@ button {
 }
 
 
-/* ---------- 4. Dialog ---------- */
 dialog {
   width: min(420px, calc(100vw - 32px));
   max-height: 85vh;
@@ -342,7 +319,6 @@ dialog[open] {
 }
 
 
-/* ---------- 5. Hero ---------- */
 .hero {
   max-width: 1000px;
   margin: 0 auto;
@@ -375,8 +351,6 @@ dialog[open] {
   color: var(--muted);
 }
 
-
-/* ---------- 6. Pencarian & filter ---------- */
 .tools {
   display: flex;
   flex-wrap: wrap;
@@ -434,7 +408,6 @@ dialog[open] {
 }
 
 
-/* ---------- 7. Kartu produk ---------- */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -465,7 +438,7 @@ dialog[open] {
   background: #e5dccb;
 }
 
-/* Barang terjual: foto abu-abu */
+
 .card.sold img {
   filter: grayscale(1);
   opacity: 0.6;
@@ -536,7 +509,6 @@ dialog[open] {
 }
 
 
-/* ---------- 8. Status ---------- */
 .state {
   padding: 48px 16px;
   text-align: center;
@@ -571,7 +543,6 @@ dialog[open] {
 }
 
 
-/* ---------- 9. Responsif & aksesibilitas ---------- */
 @media (max-width: 480px) {
   :root {
     --header-h: 62px;
