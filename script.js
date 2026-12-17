@@ -1,6 +1,5 @@
-// ===== PENGATURAN =====
-const NOMOR_WA = "6281234567890"; // GANTI dengan nomor WhatsApp tokomu (format 62, tanpa +)
-const KATEGORI = {               // slug API -> label untuk pelanggan
+const NOMOR_WA = "6281234567890"; 
+const KATEGORI = {               
     "mens-shirts": "Kemeja Pria",
     "tops": "Atasan Wanita",
     "womens-dresses": "Dress",
@@ -8,8 +7,7 @@ const KATEGORI = {               // slug API -> label untuk pelanggan
     "womens-shoes": "Sepatu Wanita",
     "womens-bags": "Tas"
 };
-// Data API berharga dolar (barang baru). Barang thrift lebih murah,
-// jadi dikonversi ke Rupiah lalu dikali 0.25 dan dibulatkan ke ribuan.
+
 const KURS = 16000, FAKTOR_THRIFT = 0.25;
 
 const rupiah = n => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(n);
@@ -31,7 +29,7 @@ function tampilError(pesan) {
 async function muatData() {
     tampilLoading();
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 15000); // batas tunggu 15 detik
+    const timer = setTimeout(() => ctrl.abort(), 15000);
     try {
         const res = await fetch("https://dummyjson.com/products?limit=0", { signal: ctrl.signal });
         if (!res.ok) throw new Error("Server membalas HTTP " + res.status);
@@ -67,11 +65,11 @@ function buatChips() {
 }
 
 function linkWA(p) {
-    // KEPUTUSAN BISNIS: barang terjual tetap tampil, pesannya berubah jadi tanya barang serupa
     const pesan = p.habis
         ? `Halo, saya lihat "${p.nama}" sudah terjual. Ada barang serupa?`
         : `Halo, saya mau pesan "${p.nama}" (${rupiah(p.harga)}). Masih ada?`;
-    return `https://wa.me/${6282249905499}?text=${encodeURIComponent(pesan)}`;
+    const base = NOMOR_WA ? `https://wa.me/${NOMOR_WA}` : "https://wa.me/";
+return `${base}?text=${encodeURIComponent(pesan)}`;
 }
 
 function render() {
@@ -107,7 +105,7 @@ function render() {
 
 document.getElementById("q").addEventListener("input", render);
 document.getElementById("sort").addEventListener("change", render);
-// ===== TEMA, MENU, DIALOG =====
+
 const root = document.documentElement;
 const simpan = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
 const baca = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -121,10 +119,8 @@ function setTema(t) {
 }
 setTema(root.dataset.theme || "light");
 
-// Logo: klik = muat ulang halaman
 document.getElementById("logo").addEventListener("click", () => location.reload());
 
-// Menu hamburger
 const menuBtn = document.getElementById("menuBtn");
 const menu = document.getElementById("menu");
 function bukaMenu(buka) {
@@ -136,14 +132,13 @@ menuBtn.addEventListener("click", () => bukaMenu(!menu.classList.contains("open"
 document.addEventListener("click", e => { if (!menuBtn.parentElement.contains(e.target)) bukaMenu(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") bukaMenu(false); });
 
-// Dialog
 const dlg = document.getElementById("dlg");
 const dlgBody = document.getElementById("dlgBody");
 function tampilDialog(html) { dlgBody.innerHTML = html; dlg.showModal(); }
 document.getElementById("dlgX").onclick = () => dlg.close();
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
-// Barang terakhir dilihat (disimpan di browser)
+
 let terakhir = null;
 try { terakhir = JSON.parse(baca("terakhir")); } catch (e) { }
 out.addEventListener("click", e => {
