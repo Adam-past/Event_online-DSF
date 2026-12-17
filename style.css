@@ -1,0 +1,599 @@
+/* ==========================================================
+   style.css - Thrifty
+   Daftar isi:
+   1. Warna & tema (terang / gelap)
+   2. Dasar
+   3. Header, logo & menu
+   4. Dialog (About, Contact, Last Item Viewed)
+   5. Hero
+   6. Pencarian & filter
+   7. Kartu produk
+   8. Status (loading, error, kosong)
+   9. Responsif & aksesibilitas
+   ========================================================== */
+
+
+/* ---------- 1. Warna & tema ---------- */
+:root {
+  --bg: #f1e7d3;          /* kertas kraft */
+  --paper: #fffaf0;
+  --ink: #2b2118;
+  --muted: #7a6a58;
+  --line: #d6c5a5;
+  --brand: #2f5d50;       /* hijau tua */
+  --on-brand: #ffffff;
+  --accent: #d9573b;      /* terakota */
+  --wa: #128c4a;
+  --shadow: rgba(43, 33, 24, 0.14);
+  --header-h: 68px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #17130f;
+  --paper: #231d17;
+  --ink: #f1e6d3;
+  --muted: #b3a58f;
+  --line: #3e352b;
+  --brand: #86cdae;
+  --on-brand: #10231b;
+  --accent: #ff8a65;
+  --wa: #1fa75c;
+  --shadow: rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+
+/* ---------- 2. Dasar ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color: var(--bg);
+  /* pola titik halus seperti kertas label */
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+
+/* ---------- 3. Header, logo & menu ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px dashed var(--line);   /* jahitan */
+  padding-top: env(safe-area-inset-top);
+}
+
+.header-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1000px;
+  height: var(--header-h);
+  margin: 0 auto;
+  padding: 0 16px;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+/* Logo berbentuk label gantung */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px 6px 12px;
+  border: 2px dashed var(--brand);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--brand);
+  cursor: pointer;
+  transform: rotate(-2deg);
+  box-shadow: 3px 3px 0 var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.logo:hover {
+  transform: rotate(0) translateY(-2px);
+  box-shadow: 5px 5px 0 var(--shadow);
+}
+
+.logo:active {
+  transform: scale(0.96);
+}
+
+.logo:focus-visible,
+.hamburger:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.logo svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logo-text {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.logo-text i {
+  color: var(--accent);   /* huruf "y" berwarna */
+}
+
+/* Tombol garis tiga */
+.menu-wrap {
+  position: relative;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.hamburger:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--ink);
+  transition: transform 0.25s, opacity 0.2s;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Daftar menu */
+.menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: min(270px, calc(100vw - 32px));
+  padding: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 5px 5px 0 var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.menu.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu button:hover,
+.menu button:focus-visible {
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  outline: none;
+}
+
+.menu .ico {
+  width: 24px;
+  text-align: center;
+}
+
+.menu hr {
+  margin: 6px 8px;
+  border: 0;
+  border-top: 2px dashed var(--line);
+}
+
+
+/* ---------- 4. Dialog ---------- */
+dialog {
+  width: min(420px, calc(100vw - 32px));
+  max-height: 85vh;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+dialog[open] {
+  animation: pop 0.25s ease;
+}
+
+.dlg-in {
+  position: relative;
+  padding: 24px 20px 20px;
+}
+
+.dlg-in h2 {
+  margin: 0 0 10px;
+  padding-right: 36px;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  color: var(--brand);
+}
+
+.dlg-in p {
+  margin: 0 0 10px;
+  line-height: 1.55;
+}
+
+.dlg-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.dlg-x:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.dlg-last {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.dlg-last img {
+  width: 84px;
+  height: 84px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #ddd;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+
+/* ---------- 5. Hero ---------- */
+.hero {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 16px 8px;
+  text-align: center;
+}
+
+.kicker {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 14px;
+  border: 2px dashed var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+}
+
+
+/* ---------- 6. Pencarian & filter ---------- */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tools input,
+.tools select {
+  padding: 11px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.tools input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.chip {
+  padding: 6px 14px;
+  border: 2px solid var(--brand);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--brand);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+}
+
+.chip.on {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.info {
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+
+/* ---------- 7. Kartu produk ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 2px 6px var(--shadow);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px) rotate(-0.6deg);
+  box-shadow: 0 10px 20px var(--shadow);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #e5dccb;
+}
+
+/* Barang terjual: foto abu-abu */
+.card.sold img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+}
+
+.body h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.cat {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.price {
+  width: fit-content;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.badge {
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--brand) 18%, transparent);
+  color: var(--brand);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge.sold {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: var(--accent);
+}
+
+.wa {
+  display: block;
+  margin-top: auto;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--wa);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: filter 0.15s;
+}
+
+.wa:hover {
+  filter: brightness(1.1);
+}
+
+.wa.ask {
+  background: #5d5148;
+}
+
+
+/* ---------- 8. Status ---------- */
+.state {
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.state button {
+  margin-top: 12px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 12px;
+  border: 4px solid var(--line);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ---------- 9. Responsif & aksesibilitas ---------- */
+@media (max-width: 480px) {
+  :root {
+    --header-h: 62px;
+  }
+
+  .logo-text {
+    font-size: 1.4rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .body {
+    padding: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") } catch (e) { }</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:ital,wght@1,800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Thrifty Olshop</title>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-in">
+            <button class="logo" id="logo" type="button" aria-label="Thrifty - muat ulang halaman">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 7.5a2.5 2.5 0 1 1 2.5 2.5c-1.2.7-2.5 1.3-2.5 3v.5M12 13.5 3 19.5h18l-9-6" />
+                </svg>
+                <span class="logo-text">Thrift<i>y</i></span>
+            </button>
+            <div class="menu-wrap">
+                <button class="hamburger" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false"
+                    aria-controls="menu"><span></span><span></span><span></span></button>
+                <nav class="menu" id="menu" aria-label="Menu utama">
+                    <button type="button" data-act="about"><span class="ico">👕</span>About</button>
+                    <button type="button" data-act="contact"><span class="ico">💬</span>Contact</button>
+                    <button type="button" data-act="last"><span class="ico">👀</span>Last Item Viewed</button>
+                    <hr>
+                    <button type="button" data-act="theme" id="themeBtn"><span class="ico">🌙</span><span
+                            class="label">Dark
+                            Mode</span></button>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+        <p class="kicker">Preloved &bull; Pilihan &bull; Pasti Keren</p>
+        <h1>Gaya unik, harga bersahabat</h1>
+        <p>Cari, pilih, lalu langsung pesan lewat WhatsApp.</p>
+    </section>
+    <main>
+        <div class="tools">
+            <input id="q" type="search" placeholder="Cari barang, misal: kemeja, tas...">
+            <select id="sort">
+                <option value="">Urutkan</option>
+                <option value="asc">Harga termurah</option>
+                <option value="desc">Harga termahal</option>
+            </select>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="info" id="info"></div>
+        <div id="out"></div>
+    </main>
+
+    <dialog id="dlg">
+        <div class="dlg-in"><button class="dlg-x" id="dlgX" type="button" aria-label="Tutup">&#10005;</button>
+            <div id="dlgBody"></div>
+        </div>
+    </dialog>
+    <script src="script.js"></script>
+</body>
+</html>
